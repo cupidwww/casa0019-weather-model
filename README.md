@@ -1,5 +1,7 @@
 # UCL One Pool Street Weather Station Model
 
+UCL CASA0019 Group 4
+
 ## Description
 
 Weather data from the weather services are easy to visualise but not accurate, while the data from a weather station can be very accurate but hard to visualise because all data are just numbers.

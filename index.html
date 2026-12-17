@@ -1,0 +1,121 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+       body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 1px;
+            padding: 1px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 70vw;
+            margin: 0 auto;
+        }
+        .title, .footer {
+            grid-column: 1 / -1;
+            background-color: #89CFF0; /* Baby Blue */
+            color: #fff;
+          padding-left:10px;
+        }
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background-color: #B2D8D8; /* Light Cyan */
+            color: #000;
+        }
+        .text-description {
+            word-wrap: break-word;
+          padding:10px;
+        }
+        .media {
+            display: grid;
+            grid-template-rows: auto auto;
+            padding: 4px;
+            gap: 5px;
+          align-items: center;
+        }
+        .footer {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            background-color: #88D8B0; /* Mint Green */
+            color: #000;
+        }
+.footer > div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .media img, .media video {
+            display: block;
+            width: 100%;
+            max-height: 40vh;
+            object-fit: contain;
+        }
+        @media (max-width: 700px) {
+            .grid-container {
+                width: 95vw;
+            }
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        a {
+          weight:bold;
+            color: #ffffff;
+        }
+.title_content {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    display: block;
+}
+    </style>
+  </head>
+  <body>
+    <div class="grid-container">
+      <div class="title">
+        <h1>BreezePark</h1>
+      </div>
+      <div class="content">
+        <div class="text-description">
+
+
+          <p><span class="title_content">DATASET <br/></span> This Data Device uses the real time noise level from the UCL One Pool Street Station (OPS Garden)</p>
+
+          <p><span class="title_content">DATA DEVICE (Physical)<br/></span> The model uses components such as motors, actuators, and lights to display real-time temperature, humidity, wind direction, and wind speed around Olympic Park.</p>
+
+          <p><span class="title_content">DATA DEVICE (Digital)<br/></span> The digital device uses models and AR to show recent weather data. Users can compare data and explore average-based predictions of future weather conditions.</p>
+          <p><span class="title_content">HOW TO<br/></span> Open the AR experience on your phone and point the camera at the physical model. The augmented information will appear over the model. Use the controls to explore different time periods and locations.</p>
+        </div>
+        <div class="media">
+          <img src="assets/model_img.jpg" alt="Image">
+          <video src="assets/model_show.mp4" controls></video>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="footer-title">
+          <h2>CE 2026 - 2027</h2>
+        </div>
+        <div class="group-name">
+          <p>Group 4 - Macrohard</p>
+        </div>
+        <div class="github-link">
+          <a target=_blank href="https://github.com/cupidwww/casa0019-weather-model">GitHub Link</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

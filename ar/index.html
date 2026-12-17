@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#121417" />
+    <link rel="icon" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <title>City Weather Model AR</title>
+
+    <script src="./external/xr/xr.js" data-preload-chunks="slam"></script>
+    <script src="./external/xrextras/xrextras.js"></script>
+</head>
+
+<body>
+    <div id="loading">Loading city model…</div>
+
+    <div id="top-bar" class="hidden">
+        <span class="status-dot" id="top-status"></span>
+        <span id="top-title">City Weather Model</span>
+    </div>
+
+    <div id="onboarding-panel" class="hidden">
+        <img id="target-preview" alt="Target image" class="target-thumbnail">
+        <h2 id="onboarding-title">Find the BreezePark sheet</h2>
+        <p id="onboarding-text">Point the camera at the BreezePark sheet on the table and keep the whole page in view.</p>
+    </div>
+
+    <input type="checkbox" id="menu-toggle" hidden>
+    <label for="menu-toggle" id="menu-button" class="hidden" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+
+    <div id="menu-panel" class="hidden">
+        <div class="menu-header">CITY WEATHER MODEL</div>
+
+        <div class="menu-body">
+            <div class="menu-section">
+                <div class="menu-section-title">
+                    Readings
+                    <span class="mqtt-status disconnected" id="station-status">
+                        <span class="mqtt-dot"></span><span class="mqtt-label">Disconnected</span>
+                    </span>
+                </div>
+                <div class="readings">
+                    <div><small>Temperature</small><b id="read-temp">--</b></div>
+                    <div><small>Rain rate</small><b id="read-rain">--</b></div>
+                    <div><small>Wind</small><b id="read-wind">--</b></div>
+                    <div><small>Sky</small><b id="read-sky">--</b></div>
+                </div>
+                <div class="menu-note" id="read-updated">Waiting for the weather station…</div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">Display</div>
+                <label class="menu-row" id="gestures-row">
+                    <input type="checkbox" id="gestures-toggle">
+                    <span>Enable transform (pinch / twist)</span>
+                </label>
+                <label class="menu-row">
+                    <input type="checkbox" id="rain-toggle" checked>
+                    <span>Show rain</span>
+                </label>
+                <label class="menu-row">
+                    <input type="checkbox" id="label-toggle" checked>
+                    <span>Show data panel</span>
+                </label>
+                <button type="button" id="reset-transform">Reset model position</button>
+            </div>
+
+            <div class="menu-section" id="placement-section" hidden>
+                <div class="menu-section-title">Placement</div>
+                <div class="button-row">
+                    <button type="button" id="place-turn">Turn 90°</button>
+                    <button type="button" id="place-face">Face me</button>
+                    <button type="button" id="place-on-card">On the card</button>
+                    <button type="button" id="place-reset">Behind card (default)</button>
+                </div>
+                <label class="menu-field">
+                    <span>Away from you</span>
+                    <input type="range" id="place-toward" min="-0.4" max="0.6" step="0.005">
+                </label>
+                <label class="menu-field">
+                    <span>Left / right</span>
+                    <input type="range" id="place-side" min="-0.4" max="0.4" step="0.005">
+                </label>
+                <label class="menu-field">
+                    <span>Height</span>
+                    <input type="range" id="place-height" min="-0.1" max="0.2" step="0.002">
+                </label>
+                <label class="menu-field">
+                    <span>Scale</span>
+                    <input type="range" id="place-scale" min="0.25" max="3" step="0.01">
+                </label>
+                <div class="menu-note" id="place-readout"></div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">Data source</div>
+                <div class="segmented">
+                    <label><input type="radio" name="source" value="live" checked><span>Live station</span></label>
+                    <label><input type="radio" name="source" value="demo"><span>Demo</span></label>
+                </div>
+                <div id="demo-controls" class="disabled">
+                    <label class="menu-field">
+                        <span>Temperature <output id="demo-temp-out">12 °C</output></span>
+                        <input type="range" id="demo-temp" min="-5" max="30" step="0.5" value="12">
+                    </label>
+                    <label class="menu-field">
+                        <span>Rain rate <output id="demo-rain-out">0.00 cm/h</output></span>
+                        <input type="range" id="demo-rain" min="0" max="1.2" step="0.05" value="0">
+                    </label>
+                    <label class="menu-field">
+                        <span>Wind <output id="demo-wind-out">10 kph</output></span>
+                        <input type="range" id="demo-wind" min="0" max="40" step="1" value="10">
+                    </label>
+                    <label class="menu-field">
+                        <span>Wind from <output id="demo-dir-out">SW (225°)</output></span>
+                        <input type="range" id="demo-dir" min="0" max="355" step="5" value="225">
+                    </label>
+                    <label class="menu-field">
+                        <span>Sky (rain overrides to rainy)</span>
+                        <select id="demo-sky">
+                            <option value="sunny">Sunny</option>
+                            <option value="cloudy">Cloudy</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">
+                    Publish demo values
+                    <span class="mqtt-status disconnected" id="mqtt-status">
+                        <span class="mqtt-dot"></span><span class="mqtt-label">Disconnected</span>
+                    </span>
+                </div>
+                <form id="mqtt-form" autocomplete="on">
+                    <label class="menu-field">
+                        <span>Broker address</span>
+                        <input type="text" id="mqtt-broker" placeholder="mqtt.cetools.org">
+                    </label>
+                    <label class="menu-field">
+                        <span>User ID</span>
+                        <input type="text" id="mqtt-user" autocomplete="username">
+                    </label>
+                    <label class="menu-field">
+                        <span>Password</span>
+                        <input type="password" id="mqtt-password" autocomplete="current-password">
+                    </label>
+                    <label class="menu-field">
+                        <span>Topic</span>
+                        <input type="text" id="mqtt-topic">
+                    </label>
+                    <div class="button-row">
+                        <button type="button" id="mqtt-connect">Connect</button>
+                        <button type="button" id="mqtt-disconnect">Disconnect</button>
+                    </div>
+                    <button type="button" id="mqtt-publish">Publish current demo values</button>
+                </form>
+                <div class="menu-note">While connected and in Demo mode, slider changes are published automatically.</div>
+            </div>
+
+            <a class="menu-link" id="mode-link" href="?preview">Open 3D preview (no AR)</a>
+        </div>
+    </div>
+
+    <canvas id="renderCanvas"></canvas>
+    <script type="module" src="/src/index.js"></script>
+</body>
+
+</html>

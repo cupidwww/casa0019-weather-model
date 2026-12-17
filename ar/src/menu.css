@@ -1,0 +1,262 @@
+/* ---------- hamburger ---------- */
+
+#menu-button {
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top));
+    right: 16px;
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    z-index: 1100;
+    cursor: pointer;
+    transition: opacity .3s ease;
+}
+
+#menu-button span {
+    height: 2px;
+    width: 100%;
+    border-radius: 999px;
+    background: white;
+    transition: .25s ease;
+}
+
+#menu-toggle:checked + #menu-button span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+#menu-toggle:checked + #menu-button span:nth-child(2) { opacity: 0; }
+#menu-toggle:checked + #menu-button span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- full screen panel ---------- */
+
+#menu-panel {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+
+    background: rgba(10, 11, 13, .88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 1050;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+
+#menu-toggle:checked ~ #menu-panel {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.menu-header {
+    position: sticky;
+    top: 0;
+    height: calc(56px + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(10, 11, 13, .96);
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+    letter-spacing: .08em;
+    z-index: 1;
+}
+
+.menu-body {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 20px calc(32px + env(safe-area-inset-bottom));
+}
+
+.menu-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid var(--line);
+}
+
+.menu-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+.menu-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #3a6df0;
+}
+
+.menu-note {
+    color: var(--text-dim);
+    font-size: .8rem;
+}
+
+.menu-link {
+    display: block;
+    text-align: center;
+    color: #7fc4ff;
+    font-size: .9rem;
+}
+
+/* ---------- live readings ---------- */
+
+.readings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.readings div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .06);
+}
+
+.readings small {
+    color: var(--text-dim);
+    font-size: .75rem;
+}
+
+.readings b {
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- form fields ---------- */
+
+#mqtt-form,
+#demo-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#demo-controls.disabled {
+    opacity: .4;
+    pointer-events: none;
+}
+
+.menu-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: .9rem;
+}
+
+.menu-field > span {
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu-field output {
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.menu-field input[type="text"],
+.menu-field input[type="password"],
+.menu-field select {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .10);
+    color: white;
+    font-size: .95rem;
+}
+
+.menu-field input::placeholder { color: rgba(255, 255, 255, .45); }
+.menu-field input:focus,
+.menu-field select:focus { outline: 1px solid #3a6df0; }
+.menu-field select option { color: black; }
+
+.menu-field input[type="range"] {
+    width: 100%;
+    accent-color: #3a6df0;
+}
+
+.segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .08);
+}
+
+.segmented input { display: none; }
+
+.segmented span {
+    display: block;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+.segmented input:checked + span { background: #3a6df0; }
+
+/* ---------- buttons ---------- */
+
+.button-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.menu-section button {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .15);
+    color: white;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: background .2s ease, transform .1s ease;
+}
+
+.menu-section button:hover { background: rgba(255, 255, 255, .25); }
+.menu-section button:active { transform: scale(.98); }
+.menu-section button:disabled { opacity: .4; }
+
+/* ---------- MQTT status ---------- */
+
+.mqtt-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .8rem;
+    font-weight: 400;
+    color: var(--text-dim);
+}
+
+.mqtt-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bad);
+}
+
+.mqtt-status.connected .mqtt-dot { background: var(--ok); }
+.mqtt-status.connecting .mqtt-dot { background: var(--warn); }

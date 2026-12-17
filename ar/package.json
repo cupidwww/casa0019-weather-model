@@ -1,0 +1,26 @@
+{
+  "name": "city-weather-ar",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:http": "NO_HTTPS=1 vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.39.0",
+    "@babylonjs/loaders": "^9.39.0",
+    "hammerjs": "^2.0.10",
+    "mqtt": "^5.17.0"
+  },
+  "devDependencies": {
+    "@8thwall/engine-binary": "^1.0.0",
+    "@8thwall/xrextras": "^1.0.0",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "vite-plugin-static-copy": "^4.1.1"
+  }
+}

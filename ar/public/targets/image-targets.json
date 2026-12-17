@@ -1,0 +1,26 @@
+[
+  {
+    "imagePath": "./targets/breezepark-target_luminance.jpg",
+    "metadata": {
+      "printedWidthMm": 210,
+      "printedHeightMm": 280
+    },
+    "name": "breezepark-target",
+    "type": "PLANAR",
+    "properties": {
+      "left": 0,
+      "top": 0,
+      "width": 1800,
+      "height": 2400,
+      "isRotated": false,
+      "originalWidth": 1800,
+      "originalHeight": 2400
+    },
+    "resources": {
+      "thumbnailImage": "breezepark-target_thumbnail.jpg",
+      "luminanceImage": "breezepark-target_luminance.jpg"
+    },
+    "created": 1797435181010,
+    "updated": 1797435181010
+  }
+]
